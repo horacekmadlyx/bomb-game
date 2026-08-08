@@ -1,0 +1,368 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+
+    background:
+        radial-gradient(circle at center, #182333, #080b10);
+
+    color: white;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    overflow: hidden;
+}
+
+
+.hidden {
+    display: none !important;
+}
+
+
+/* LOGIN */
+
+#loginScreen,
+#lobbyScreen {
+
+    width: 100vw;
+    height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 20px;
+}
+
+
+#loginScreen h1,
+#lobbyScreen h1 {
+
+    font-size: 55px;
+
+    margin: 0;
+
+    text-shadow:
+        0 0 20px rgba(255, 80, 80, .5);
+}
+
+
+input {
+
+    background: #111822;
+
+    border: 2px solid #34445a;
+
+    color: white;
+
+    padding: 13px 18px;
+
+    border-radius: 8px;
+
+    font-size: 18px;
+
+    outline: none;
+}
+
+
+button {
+
+    background: #27364a;
+
+    border: 2px solid #40536d;
+
+    color: white;
+
+    padding: 12px 20px;
+
+    border-radius: 8px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: .15s;
+}
+
+
+button:hover {
+
+    background: #3b506b;
+
+    transform: scale(1.03);
+}
+
+
+#joinButton {
+
+    background: #167346;
+
+    border-color: #25a962;
+
+    min-width: 220px;
+}
+
+
+#loginError {
+
+    color: #ff6565;
+}
+
+
+/* LOBBY */
+
+#playerList {
+
+    width: 400px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+
+.playerLobby {
+
+    padding: 15px;
+
+    background: #151d28;
+
+    border: 1px solid #34445a;
+
+    border-radius: 8px;
+}
+
+
+/* GAME */
+
+#gameScreen {
+
+    width: 100vw;
+    height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+}
+
+
+#topBar {
+
+    width: 1200px;
+    max-width: 100%;
+
+    height: 55px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 20px;
+
+    background: #0e141c;
+
+    border-bottom: 2px solid #263548;
+}
+
+
+#roleDisplay {
+
+    font-weight: bold;
+}
+
+
+#taskDisplay {
+
+    color: #76d99a;
+}
+
+
+#bombTimer {
+
+    font-weight: bold;
+
+    color: #ff6060;
+}
+
+
+#gameCanvas {
+
+    width: min(1200px, 100vw);
+
+    height: min(700px, calc(100vh - 100px));
+
+    background: #101820;
+
+    image-rendering: pixelated;
+}
+
+
+#controls {
+
+    width: 1200px;
+    max-width: 100%;
+
+    padding: 8px 20px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    background: #0b1017;
+}
+
+
+/* POPUPS */
+
+.popup {
+
+    position: fixed;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, .75);
+
+    z-index: 100;
+}
+
+
+.popupContent {
+
+    min-width: 400px;
+
+    max-width: 650px;
+
+    padding: 30px;
+
+    background: #111923;
+
+    border: 2px solid #40536d;
+
+    border-radius: 15px;
+
+    text-align: center;
+
+    box-shadow:
+        0 20px 80px rgba(0, 0, 0, .7);
+}
+
+
+/* DEFUSE */
+
+#cables {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 10px;
+
+    margin: 20px 0;
+}
+
+
+#cables button {
+
+    height: 55px;
+}
+
+
+#buttonBar {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 35px;
+
+    background: #2b3138;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    margin: 20px 0;
+}
+
+
+#greenZone {
+
+    position: absolute;
+
+    left: 40%;
+
+    width: 20%;
+
+    height: 100%;
+
+    background: #25a962;
+}
+
+
+#buttonIndicator {
+
+    position: absolute;
+
+    left: 0;
+
+    top: 0;
+
+    width: 5px;
+
+    height: 100%;
+
+    background: white;
+}
+
+
+#timingButton {
+
+    width: 100%;
+
+    background: #a35a19;
+}
+
+
+#defuseButton {
+
+    margin-top: 15px;
+
+    width: 100%;
+
+    background: #167346;
+}
+
+
+#defuseMessage {
+
+    min-height: 24px;
+
+    font-weight: bold;
+}
+
+
+/* GAME OVER */
+
+#gameOver h1 {
+
+    font-size: 45px;
+}

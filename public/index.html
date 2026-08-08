@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>💣 Bomb Game</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="loginScreen">
+
+        <h1>💣 BOMB GAME</h1>
+
+        <p>3 hráči • 1 Bombář • 2 Crew</p>
+
+        <input
+            id="nameInput"
+            type="text"
+            placeholder="Tvoje jméno"
+            maxlength="15"
+        >
+
+        <button id="joinButton">
+            PŘIPOJIT SE
+        </button>
+
+        <p id="loginError"></p>
+
+    </div>
+
+
+    <div id="lobbyScreen" class="hidden">
+
+        <h1>💣 LOBBY</h1>
+
+        <div id="playerList"></div>
+
+        <p>
+            Čekání na 3 hráče...
+        </p>
+
+    </div>
+
+
+    <div id="gameScreen" class="hidden">
+
+        <div id="topBar">
+
+            <div id="roleDisplay">
+                ROLE: ?
+            </div>
+
+            <div id="taskDisplay">
+                TASKY: 0 / 4
+            </div>
+
+            <div id="bombTimer">
+                💣 ---
+            </div>
+
+        </div>
+
+
+        <canvas
+            id="gameCanvas"
+            width="1200"
+            height="700">
+        </canvas>
+
+
+        <div id="controls">
+
+            <div>
+                <b>WASD</b> pohyb
+            </div>
+
+            <div id="actionHint">
+                —
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div id="manualWindow" class="popup hidden">
+
+        <div class="popupContent">
+
+            <h2>📖 BOMB MANUAL</h2>
+
+            <div id="manualText">
+                Manuál
+            </div>
+
+            <button id="closeManual">
+                ZAVŘÍT
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div id="defuseWindow" class="popup hidden">
+
+        <div class="popupContent">
+
+            <h2>🧯 DEFUSE BOMB</h2>
+
+            <p>
+                Přestřihni správný kabel:
+            </p>
+
+            <div id="cables">
+
+                <button data-cable="red">
+                    🔴 RED
+                </button>
+
+                <button data-cable="blue">
+                    🔵 BLUE
+                </button>
+
+                <button data-cable="green">
+                    🟢 GREEN
+                </button>
+
+                <button data-cable="yellow">
+                    🟡 YELLOW
+                </button>
+
+            </div>
+
+
+            <p>
+                Stiskni tlačítko v zelené zóně:
+            </p>
+
+            <div id="buttonBar">
+
+                <div id="greenZone"></div>
+
+                <div id="buttonIndicator"></div>
+
+            </div>
+
+
+            <button id="timingButton">
+                STISKNOUT!
+            </button>
+
+
+            <p>
+                Zadej kód:
+            </p>
+
+            <input
+                id="bombCode"
+                type="text"
+                maxlength="4"
+                placeholder="CODE"
+            >
+
+            <button id="defuseButton">
+                🧯 DEFUSE
+            </button>
+
+            <p id="defuseMessage"></p>
+
+        </div>
+
+    </div>
+
+
+    <div id="gameOver" class="popup hidden">
+
+        <div class="popupContent">
+
+            <h1 id="winnerText">
+                VÍTĚZ
+            </h1>
+
+            <p id="winnerDescription"></p>
+
+        </div>
+
+    </div>
+
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+
+</body>
+
+</html>
